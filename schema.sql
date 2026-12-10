@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS passes (
+  id INTEGER PRIMARY KEY,
+  code TEXT NOT NULL COLLATE NOCASE UNIQUE,
+  guest TEXT NOT NULL CHECK(length(guest) BETWEEN 1 AND 60),
+  tier TEXT NOT NULL CHECK(tier IN ('General', 'VIP', 'Crew')),
+  checked_at TEXT DEFAULT NULL
+);
